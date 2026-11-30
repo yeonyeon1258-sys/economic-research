@@ -1,0 +1,13 @@
+오류가 난다. 무슨오류인지 모름. today 가 정의가 되어있지 않아 오류 발생. today가 함수안에 정의되어 있다.
+
+TypeError 가 발생한다. print(str + int) 구조이기 때문이다.
+count = input("몇 건?")
+print(len(count)+5)
+
+(가).gitignore 은 전에 올린 파일은 제거할 수 없어서 직접 제거해야 한다.
+(나)git rm -- 제하고 싶은 파일들
+    git status
+    git -m
+    git push
+
+2번
