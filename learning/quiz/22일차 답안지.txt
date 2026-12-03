@@ -1,0 +1,15 @@
+press 는 2,1 을 출력하고 counts[press]는 counts 안에 있는 문자를 출력한다?
+2, 뉴스1 
+1, 뉴스2
+
+titles dictionary 안에서 "매각설"이 포함된 내용을 result에 담는 함수다.
+여기서 A 매각설 부인이 담기게 되고 len(result)하므로 
+글자를 새서 출력하므로 6이 출력된다.
+
+1. output/ 이 포함되어 있어서 git status에는 나오지 않는다
+2. .csv 를 포함하고 있어서 git ststus에 나오지 않는다.
+3. 새 파일 이므로 git status에 나온다
+4. 수정한 파일이므로 git ststus에 나온다
+
+1? WHERE 조건절에 의해서 4번 항목이 제거된다. HAVING 절에 의해 PRESS가 2개 이상을 가지고 있어야 하고 PRESS로 GROUP BY 하므로 
+A 일보 2 / B경제 2 로 출력된다.
