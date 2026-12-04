@@ -1,0 +1,21 @@
+기존 counts 딕셔너리에서 "관련없음" : 3 을 추가하였다?
+따라서 counts안의 항목 수를 세므로 3을 반환한다
+
+press_list 안의 "뉴스1" 의 갯수를 센다. 따라서 count는 2가 된다.
+print(count, len(press_list)) 는 2,4 가 출력되고
+pprint(press_list[0])는 첫번째 항목 글자 수를 출력 하므로 3이 출력된다.
+
+counts ={}
+for p in press_list:
+    if p in counts:
+        counts[p] = counts[p] + 1
+
+    else:
+        counts[p] = 1
+
+print(counts)
+잘 모르겠음 press_list에 있는 항목을 p을 이용하여 하나씩 꺼내서 비교해서 같으면 담고 아니면 남겨서 결국 각각의 항목으로 집계하는 느낌?
+
+1
+NULL 은 제외하고 세므로 A일보, B경제 2번 카운트한다.
+
