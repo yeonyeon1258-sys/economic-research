@@ -1,0 +1,40 @@
+기존 counts dictionary 에서 "관련없음" : 3 을 추가했다.
+
+for k counts:
+print(k,counts[k]) k는 값이라서 counts dictionary 에 있는 값을 하나씩 꺼낸다.
+실적, 14
+주가, 10
+관련없음, 3
+print(len(counts)) 는 counts의 항목의 갯수를 반환한다.
+3
+
+categories = ["실적", "주가", "실적", "관련없음", "실적"]
+counts = {}
+
+for c in categories:
+    if c in counts:
+        counts[c] = counts[c] + 1
+    
+    else:
+        counts[c] = 1
+
+print(counts)
+이미 counts 안에 항목이 들어 있다면 1 을 추가하고 항목에 없다면 새로운 항목을 만든다.(갯수는 1로 시작)
+즉 출력 결과는 리스트에 있는 항목 별 갯수가 적힌 딕셔너리
+counts = {"실적" : 3, "주가" : 1, "관련없음" : 1} 이므로
+실적 3 주가 1 관련없음 1
+
+deleted 된 결과를 add . 으로 실행했으므로 사라진다.
+git add .. ?
+
+WHERE DUP IS NULL 이므로 2,7 은 사라지게 된다.
+GROUP BY CATEGORY 카테고리 별로 묶은 후
+HAVING COUNT(*) >= 2; 2개 이상 존재하는
+
+실적 2개 주가 1개 기술 2개인데 HAVING 절에 의해서
+CATEGORY | CNT 
+실적 | 2
+기술 | 2
+
+WHERE DUP <> '중복' 중복이 아닌 것을 고르고 CNT 는 NULL 까지 세므로
+앞서 똑같이 2행 출력된다.
