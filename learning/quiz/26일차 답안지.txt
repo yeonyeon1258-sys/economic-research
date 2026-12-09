@@ -1,0 +1,40 @@
+in 은 키 값만 보기 때문에
+
+False
+True
+NameError
+
+if ["뉴스핌"] in count
+    print(count["뉴스핌"])
+else:
+    print(0)
+
+리스트를 출력하므로
+실적발표 (한화비전) 목표가 하향 (한화비전)
+4 실적발표 (한화비전)
+
+? for t in titles:
+    t + ["(한화비전)"]
+    result.append(t)
+
+git add src/main.py learning/quiz/26일차_답안지.txt
+
+Changes to be committed main.py 답안지.txt
+
+Untracked 한화비전.md
+
+조건에 의해서 3,4,5 이 제외된다. 남은 갯수를 세므로
+2
+
+CATEGORY 별로 묶어서 COUNT(PRESS) 하므로 
+실적 1
+주가 1
+NULL 1 로 출력된다? 
+
+
+--- 정정 (12/9) ---
+Q1 (가) True / False / KeyError — in은 키만 봄, 없는 키를 꺼내면 KeyError
+Q1 (나) if "뉴스핌" in counts:  ([ ] 빼기, 콜론)
+Q2 t + "..."만 쓰면 버려짐 → t = t + "..."
+Q3 (나) 보고서는 Changes not staged (Untracked는 처음 보는 파일만)
+Q4 (가) 1 — 3번 행은 CATEGORY가 NULL이라 UNKNOWN

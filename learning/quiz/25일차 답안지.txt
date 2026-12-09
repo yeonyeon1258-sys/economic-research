@@ -1,0 +1,26 @@
+15 10
+14?
+실적?
+
+k는 키(실적, 주가) 들어가고 counts[k]는 값(14, 10) 을 돌려준다
+
+서로의 타입이 달라서?
+
+NameError news에 "link" 가 존재하지 않는다.
+news = []
+for entry in feed.entries:
+    item = {"title": entry.title, "date": entry.published, "link": entry.link}
+    news.append(item)
+
+git add learning/quiz/25일차_답안지.txt
+git status 파일 명에 빨간 불, 초록 불이 들어왔는지 확인 빨간 불은 아직 안 담긴 거고 초록 불은 담김
+
+COUNT(*) 전체 갯수를 세는 것이므로 뉴스1을 제외한 5 ---> 3
+COUNT(PRESS) NULL 값은 제외하므로 3
+COUNT(DISTINCT PRESS) 중복 값은 제외하므로 2
+WHERE PRESS <> '뉴스1'; 에서 <> 는 같지 않다 라는 뜻인데 NULL은 판별못하여 NULL은 UNKNOWN이 되는데 세지나?
+
+WHERE PRESS <> '뉴스' OR PRESS IS NULL;
+5 
+3 
+3-->2
