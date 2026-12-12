@@ -1,0 +1,49 @@
+Q1
+True
+False
+KeyError "관련없음" 키를 d 딕셔너리안에는 존재하지 않아 오류 발생
+
+두 번째 줄에서 in은 키 만 받는다. 3은 키의 값이므로 일치 하지 않아 false를 반환
+Q2
+NameError cnts가 존재 하지않는다.
+KeyError 딕셔너리 counts 안에 "뉴스핌"이 존재하지 않는다.
+TypeError "건수" 는 str counts["뉴스1"]은 int를 각각 반환되어 타입오류가 일어난다.
+Q3
+0 
+total = 0
+for n in [3, 5, 2]:
+    total = total + n
+
+print(total)
+Q4
+뉴스1 연합뉴스
+뉴스1 2
+{"뉴스1": 2}
+Q5
+if "연합뉴스" in press_list:
+    print("있음")
+
+else:
+    print("없음")
+Q6
+이미 한 번 수정한 파일이기 때문이다.
+git add reports/2026-12-04_한화비전.md learning/quiz/26일차_답안지.txt learning/quiz/27일차_답안지.txt
+git commit -m " 보고서 작성 및 6주차 4,5일차 답안 작성"
+Q7
+PRESS 가 NULL인 것은 2,5 이고 CNT >2 를 만족하는 행은 2이므로
+1
+
+10 3 10/3 세 값다 NULL행을 제외하고 계산한다
+Q8
+?HAVING 조건을 만족하는 행은 2,5 이므로
+NULL 1
+NULL 1
+<오답>
+Q4 print(list) 하면 ['뉴스' , '연합뉴스'] 리스트로 출력된다.
+print(dictionary) 하면 {'뉴스': 2} 딕셔너리로 반환한다.
+
+Q6 Untracked files 는 한번도 커밋하지 않은 파일이다.
+
+Q7 AND 와 OR 구분할 것
+
+Q8 GROUP BY를 하였으므로 그룹 별로 COUNT 한다.
