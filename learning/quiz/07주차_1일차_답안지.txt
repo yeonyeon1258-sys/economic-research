@@ -1,0 +1,46 @@
+Q1. 
+item = {"title": "한화비전 3분기 실적", "press": "연합뉴스", "link" : "https://a.com/1"}
+가 된다.
+
+3 딕셔너리나 리스트는 항목의 수를 센다
+True False in은 키만 본다
+{'title': 한화비전 3분기 실적, 'press': 연합뉴스, 'link' : https://a.com/1} 키는 ''로 감싸는 것은 알지만 키의 값은 어떤식으로 적는 정확하게 알지 못함
+
+Q2. 
+KeyError link 라는 키가 없다
+?NameError 리스트 딕셔너리 리스트 형태라서 title 키의 값이 A,B 인지 알 수 없어서 오류발생?
+
+Q3.
+news = [{"title": "A", "link": "a.com"}, {"title": "B", "link": "b.com"}]
+
+links = []
+for n in news:
+    links.append(n["link"])
+       
+print(links)
+    
+Q4.
+WHERE 절에서 CATEGORY 영역에서 실적이 아니거나 또는 CNT 가 3 이상인 항목의 수
+거짓 참
+참 거짓
+UNKNOWN 거짓
+UNKNOWN 참
+참 UNKNOWN
+하나라도 참이면 조건을 만족하고 COUNT(*)이므로 4
+
+PRESS | COUNT(*) | COUNT(CNT)
+연합뉴스 | 2 | 1
+뉴스1 | 1 | 1
+NULL | 2 | 2
+?NULL 항목 자체도 출력하는 것인지
+
+보너스 
+src/main.py Changes not staged
+learning/quiz/29일차_답안지.txt Untracked
+git add . 또는 git add src/main.py learning/quiz/29일차_답안지.txt
+
+
+
+Q1-3 딕셔너리 출력 할 때 글자(str)이면 값에도 작은 따옴표('')가 붙는다.
+Q2-2 리스트 뒤의 []에는 번호가 들어가야 하는데 글자가 들어가면 TypeError가 난다.
+보너스-2 답안은 한가지로 작성한다.
