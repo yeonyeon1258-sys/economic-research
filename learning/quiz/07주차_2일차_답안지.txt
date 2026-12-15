@@ -1,0 +1,52 @@
+Q1
+NameError가 난다? entries["title"]은 문법적 오류가 난다. e["title"]로 고쳐야 리스트에 제목을 순차적으로 담는다.
+['A', 'B']
+
+Q2
+실적발표
+TypeError? item.link 는 정의되지 않았다. 정확히는 모름 .append 처럼 특수한 언어에서만 작동되는 것으로 기억한다
+NameError? Link 와 link 가 서로 다른게 인식되기 때문이다.
+
+Q3
+news = [{"title": "A", "link": "a.com"}, {"title": "B"}, {"title": "C", "link": "c.com"}]
+links = []
+for n in news:
+    if "link" in n["link"]:
+        links.append(n["link"])
+       
+print(links)
+딕셔너리에 있는 링크만 조건부로 담아야 하는데 else 부분을 잘 모르겠다(힌트 부탁)
+
+Q4
+WHERE 절에 의해서 CATEGORY 실적이 아니고 CNT가 2이상 인 항목을 세는 것이다.
+F T
+T F
+UNKNOWN T
+UNKNOWN T
+T NULL
+만족하는 항목은 3,4번으로 2가 출력된다.
+
+GROUP 을 CATEGORY 별로 묶어서 각각의 CNT의 합을 구한다. (SUM은 NULL 값 제외)
+실적 | 3
+주가 | 1
+NULL | 7
+
+
+Q1-2,Q2
+순서	질문	그렇다면
+1	그 이름이 아예 없나?	NameError
+2	이름은 있는데 .뭔가 가 없나?	AttributeError
+3	[ ] 안에 넣은 게 종류가 안 맞나? (리스트에 글자)	TypeError
+4	딕셔너리에 그 키가 없나?	KeyError
+
+Q3
+links = []
+for n in news:
+    if "link" in n: -> 딕셔너리 안에서 키를 판단하는 것 기사하나(n)에 link 키가 있나?
+        links.append(n["link"])
+
+print(links)
+
+
+Q4 AND 절은 U AND F 인 경우 U를 반환하여 정의하지 않는다.
+
