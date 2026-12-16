@@ -42,11 +42,11 @@ Q1-2,Q2
 Q3
 links = []
 for n in news:
-    if "link" in n: -> 딕셔너리 안에서 키를 판단하는 것 기사하나(n)에 link 키가 있나?
+    if "link" in n: # 딕셔너리 안에서 키를 판단하는 것 기사하나(n)에 link 키가 있나?
         links.append(n["link"])
 
 print(links)
 
 
-Q4 AND 절은 U AND F 인 경우 U를 반환하여 정의하지 않는다.
-
+Q4 AND 절은 U AND T 인 경우 U를 반환하여 정의하지 않는다.
+U AND F = F 다.
