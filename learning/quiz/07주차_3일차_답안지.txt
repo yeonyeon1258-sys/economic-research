@@ -1,0 +1,53 @@
+Q1
+KeyError 만족하는 key 가 존재하지 않는다.
+AttributeError news.title 은 존재하지 않는다.
+NameError new 라는 이름이 존재하지 않는다.
+TypeError news[]안에서는 키가 오거나 [0] [1] 와 같은 숫자가 와야한다. 
+
+Q2
+딕셔너리에서 in 은 키만 받으므로 
+T F
+list에서 in은 항목을 찾는 것이므로?
+T T
+press의 값을 출력해야 하므로
+연합뉴스
+
+Q3
+news = [{"title": "A", "press": "연합뉴스"},
+        {"title": "B", "press": "뉴스1"},
+        {"title": "C", "press": "연합뉴스"}]
+
+titles =[]  
+for n in news: 
+    if n["press"] == "연합뉴스":
+        titles.append(n["title"])
+
+print(titles)
+
+Q4
+WHERE 절에 의해서 PRESS가 연합뉴스 거나 CNT 가 4이상 인 겨우 둘 중 하나라도 만족하면 됌
+조건1 | 조건2 | 결과 |
+T F T
+U F F
+F F F
+U T T
+T U T  
+만족하는 갯수를 세면 1,3,5 총 3개다.
+
+WHERE 절에 의해서 PRESS가 NULL 이고 CNT 가 1이상 이어야 한다.
+조건1 | 조건2 | 결과 |
+F T F 
+T T T 
+F T F 
+T T T 
+F U F
+만족하는 갯수를 세면 2,4 총 2개다.
+
+Q1 
+리스트[] 안에는 숫자만 들어가나. 딕셔너리{} 아네는 키가 들어간다.
+
+Q2-2
+리스트 딕셔너리 항목 꼼꼼히 구분하기
+
+Q4
+U OR F = U 다. >= 인지 > 인지 잘 구분하여 꼼꼼히 풀 것 
