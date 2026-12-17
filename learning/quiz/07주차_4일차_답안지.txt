@@ -1,0 +1,61 @@
+Q1
+return 이 안에 있는 경우는 만족하는 결과를 찾으면 바로 리턴한다.
+[3]
+[] 아무것도 담지 않음
+
+return 이 for과 동일한 위치에 있는 경우 모든 값을 확인하는 과정을 거친 뒤 결과를 리턴한다.
+[3,5,4]
+[]
+
+Q2
+
+
+{'연합': 2, '뉴스1': 1} 아직까지 딕셔너리 리스트에서 "" 인지 ''인지 헷갈림
+항목은 2개이므로 2
+
+Q3
+def make_url(key, corp):
+    url = "https://opendart.fss.or.kr/api/list.json?crtfc_" + "key=" + key +"&" + "corp_code=" + corp
+    return url
+
+
+
+Q4
+CORP 가 한화비전 이거나 또는 AMOUNT가 300 이상인 경우 
+T U T 에서 만족하는 항목은 1,2,3이다. COUNT(*)은 3이고 COUNT(AMOUNT)는 2이다.
+T T T
+U T T
+F U U
+F U U
+
+CORP 로 그룹하는데 WHERE 절에 의해서 AMOUT가 NULL 인것만 갯수 세기
+한화비전 1
+삼성전자 2 의 형태로 출력된다.
+
+
+Q1
+프린트 하면 쉼표 뒤에 띄어쓰기가 들어간다 [3, 5, 4]
+
+Q2-1,2
+news = [{"title": "A", "press": "연합"},
+        {"title": "B", "press": "뉴스1"},
+        {"title": "C", "press": "연합"}]
+
+def count_press(news_list):
+    counts = {}
+    for item in news_list:
+        if item["press"] in counts:
+            counts[item["press"]] = counts[item["press"]] + 1
+        else:
+            counts[item["press"]] = 1
+    return counts
+
+result = count_press(news)
+
+(가) for 첫 바퀴에서 item의 값은? (print했을 때 모양으로)
+item = 기사하나(딕셔너리 통째) -> {"title": "A", "press": "연합"}
+
+(나) 같은 첫 바퀴에서 item["press"]의 값은?
+item["press"] = 그 기사의 언론사 글자 -> 연합
+
+프린트로 출력할때 딕셔너리 리스트의 글자는 모두다 ''로 출력한다.
