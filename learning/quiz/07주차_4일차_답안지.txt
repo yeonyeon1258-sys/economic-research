@@ -53,7 +53,7 @@ def count_press(news_list):
 result = count_press(news)
 
 (가) for 첫 바퀴에서 item의 값은? (print했을 때 모양으로)
-item = 기사하나(딕셔너리 통째) -> {"title": "A", "press": "연합"}
+item = 기사하나(딕셔너리 통째) -> {'title': 'A', 'press': '연합'}
 
 (나) 같은 첫 바퀴에서 item["press"]의 값은?
 item["press"] = 그 기사의 언론사 글자 -> 연합
