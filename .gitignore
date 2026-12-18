@@ -11,3 +11,5 @@ output/
 *.csv
 
 exam/
+
+data/
