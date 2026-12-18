@@ -1,0 +1,58 @@
+Q1
+print(item)에서 item은 딕셔너리를 통째로 반환한다.
+{'title': 'A', 'press': '연합'}, {'title': 'B', 'press': '뉴스1'}
+print(item["title"]) title 키 값을 반환 한다. 
+A
+B
+print(news_list[1]["press"])
+news_list에 있는 두번째 항목의 press키의 값을 반환하므로
+뉴스1
+print(len(news_list[0])) news_list에 있는 첫 번째 항목의 갯수 
+2
+
+Q2
+TypeError key 는 숫자가 아닌 None 이라서 [:4]가 성립되지 않는다
+NameError kye 는 이름이 정의되지 않았다
+AttributeError d.k 라는 매서드는 존재하지 않는다
+1 로 정상출력된다
+
+Q3
+def find_code(corp_list, name):
+    for n in corp_list:
+    ["stock_code"] in ? and n["corp_name"] == name
+
+일단 내가 생각한 최대의 함수야 일단 어디서 손 봐야 할 지 모르겠어
+
+안쪽 리턴은 만족하는 함수를 바로 출력해주는데 corp_code는 고유한 코드라서 1개밖에 없어서 위치는 상관없다.
+
+Q4
+WHERE 조건 절에 의해 NAME 이 한화비전 이고 동시에 STOCK이 NULL이 아니어야 한다.
+만족하는 CORP_CODE를 출력하므로 22222222 가 출력된다.
+
+HAVING 조건 절에 의해서  STOCK 에 NULL을 가지고 있는 그룹을 GROUP BY NAME 으로 하면
+한화비전 2 1
+한화시스템 1 0 으로 출력된다.
+
+
+Q1
+for ...
+    print 가 안쪽으로 묶여 있으면 순서대로 출력한다.
+news_list = [{"title": "A", "press": "연합"}, {"title": "B", "press": "뉴스1"}]
+for item in news_list:
+    print(item)
+    print(item["title"])
+{'title': 'A', 'press': '연합'}
+A 
+{'title': 'B', 'press': '뉴스1'}
+B
+
+Q2
+k 와 K 대소문자 비교 잘하기
+
+Q3
+def find_code(corp_list, name):
+    for n in corp_list:
+        if n["corp_name"] == name and n["stock_code"] !="":
+            return n["corp_code"]
+
+조건에 맞게 and 로 이어주고 != (같지 않다) 로 표현한다. 값을 출력하므로 리스트 형태 X
