@@ -1,0 +1,44 @@
+Q1
+codes 리스트 안에서 조건 !="" 에 결과를 프린트 하므로
+False
+True
+False
+True 가 출력된다.
+print("  005930 ".strip())에서 공백을 지움으로?
+005930이 출력될 것이다.
+
+Q2
+딕셔너리 안에서 status의 키 값을 반환하므로 000
+list 에는 2개의 딕셔너리 항목이 들어있으므로 2
+list 2번째 딕셔너리 항목에서 report_nm의 키 값을 출력하므로 주요사항보고서
+KeyError 리스트를 열면 딕셔너리 2개로 구성되어 있어서 ["report_nm"]의 키를 찾을 수 없어서
+
+Q3
+def find_code(corp_list, name):
+    for n in corp_list:
+        if n["corp_name"] == name and n["stock_code"]!= " ":
+            return n["corp_code"].strip()
+strip()활용이 제대로 안됀 것 같음 ""의 간격에 따라 바뀜 
+
+Q4 
+WHERE 절에 의해서 4항목은 제외 AMT가 NULL 이거나 400이상이므로
+1,2,3 항목이 나오는데 DT를 내림차순으로 정렬시키므로
+단일판매 | 20261205 | NULL
+주요사항 | 20261201 | 500
+분기보고서 | 20261114 | NULL
+
+NULL 포함하므로 4
+NULL 제외하므로 2
+NULL 제외하고 합이므로 800
+NULL 제외하고 평균이므로 800/2 = 400
+
+Q2-4
+리스트의 []에는 번호만 들어간다. "report_nm"로 글자를 넣으면 TypeError가 생긴다.
+
+Q3
+if n["corp_name"] == name and n["stock_code"].strip() != "":
+    return n["corp_code"] 
+에서 n["stock_code"].strip()가 코드의 공백을 지워버리므로 corp_code 1111111를 거를 수 있게 된다.
+
+Q4
+NO 만 SELECT 하므로 표에는 NO만 출력된다.  
