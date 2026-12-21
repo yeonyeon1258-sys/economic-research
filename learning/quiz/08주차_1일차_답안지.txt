@@ -1,0 +1,64 @@
+Q1
+print(len(data)) 하면 dictionary data 항목의 수 이므로 2
+
+print(data["list"][0]) 딕셔너리 안 리스트를 열었고 그 리스트의 첫번째 항목을 출력하므로
+{'rcept_dt': 20261112, 'report_nm': '분기보고서  '}
+
+for n in data:
+    print(n) data 딕셔너리를 순서대로 꺼내므로 
+{'status': 000,
+    'list': [
+        {'rcept_dt': 20261112, 'report_nm': '분기보고서  '},
+        {'rcept_dt': 20261118, 'report_nm': '해명공시'}
+    ]
+}딕셔너리 안 리스트 안의 딕셔너리도 "" 인지 '' 인지 헷갈림
+
+for n in data["list"]:        리스트 항목 중 rcept_dt 를 순서대로 적어야 하므로
+    print(n["rcept_dt"])
+20261112
+20261118 이 출력된다.
+
+Q2
+TypeError list[]는 숫자로 열어야 하는데 ["report_nm"]인 글자로 열어서 오류 발생
+KeyError dictionary 키에 Report_nm 존재하지 않는다.
+AtttibuteError? .status 라는 매서드가 없다?
+TypeError 첫번째 상황이랑 반대다 딕셔너리는 키로 열어야 하는데 수자로 되어있어서 오류발생
+
+Q3
+def get_names(data):
+    names = []
+    for n in data["list"]:
+       names.append(n["report_nm"].strip())
+
+    return names
+        
+print(get_names(data))
+
+Q4
+WHERE에 의해서 KIND가 분기가 아니거나 PAGES가 100이상인 것을 찾으므로
+KIND | PAGES | 결과
+F T T
+U F U
+F U U
+T F T
+T U T 조건을 만족하는 갯수는 1,4,5 3개이다.
+
+WHERE에 의해서 2번은 사라진다.
+CORP 로 GROUP BY 하고 HAVING 조건 절을 만족하는 표는 
+CORP | SUM(PAGES)
+한화비전 | 120
+삼성전자 | 5
+
+CORP, COUNT(*), COUNT(PAGES), SUM(PAGES)를 나열하면
+한화비전 2 1 120 
+
+Q1-2
+딕셔너리를 프린트 할때 날짜는 ''를 붙여준다. 
+리스트 안의 딕셔너리라도 ''붙인다.
+
+Q1-3 
+for n in data:
+    print(n) 을 하면 순차적으로 돌면서 키를 반환한다. 
+값도 볼려면 print(data[n])으로  키로 한 번 더 꺼내야 한다.
+
+Q2-4 dictionary {}는 키로 열어야 하는데 0이라는 키가 없으므로 KeyError가 난다.
