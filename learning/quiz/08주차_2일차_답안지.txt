@@ -1,0 +1,47 @@
+Q1
+for x in res:
+    print(x)    x는 딕셔너리 하나이기 때문에 for로 인해 키를 순차적으로 나열한다.
+'status', 'message'
+
+res의 항목의 갯수를 세므로 2
+
+키 "list"가 res 안에 없으므로 False 
+
+Q2
+KeyError 딕셔너리 res 안에 키 "list"가 없다.
+0 res["status"]를 열면 013이 나오는데 [0]는 첫 번째 자리를 반환하므로 0?
+TypeError 013은 int 인데 "0"은 str 이라서? NameError?
+14 띄어쓰기 포함하고 글자 수를 세므로
+
+Q3
+def safe_list(data):
+    if "list" in data:
+        return data["list"]
+    else:
+        return []  
+
+Q4
+각 조건으로 계산하면
+5(NULL 포함) 4(NULL 포함하지 않음) 2(중복 제외하고 NULL 포함하지 않음)
+
+WHERE 절에 의해서 3번은 사라지고 4번행은 U 로 통과하지 못한다.
+
+GROUP BY 하고 SELECT 로 정렬하면
+DT | CNT
+20261112 | 2
+20261130 | 1  ORDER BY 절에 의해서 
+2 | 20261112
+1 | 20261130
+
+Q1-1
+for x in res:
+    print(x) x는 키 이다. 그래서 for에 의해서 순차적으로 키를 반환한다.
+status
+message 로 나온다.
+
+Q2-3 []에는 숫자(int)가 들어가야 하는데 ["0"]인 글자(str)이 들어가서 TypeError다.
+
+Q4-2
+ORDER BY는 칸 순서를 바꾸지 않고 행의 순서만 건드린다. 칸 순서는 SELECT가 정한다.
+20261112 | 2
+20261130 | 1
