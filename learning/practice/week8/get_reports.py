@@ -2,6 +2,7 @@ import os
 import json
 import urllib.request
 from dotenv import  load_dotenv
+import csv
 
 load_dotenv()
 key = os.getenv("DART_API_KEY")
@@ -18,13 +19,34 @@ def get_reports(key, corp_code, start, end):
     else:
         return []
 
-reports = get_reports(key, "01867758", "20261220", "20261220")
-
-print(len(reports), "건")
-for r in reports:
-    print(r["rcept_dt"],r["corp_name"], r["report_nm"])
-
 #page_count 페이지 당 건수 기본값: 10, 최대값: 100
 #page_no 페이지 번호(1~n) 기본값: 1
 #print(len(reports)) 10
 
+def make_lists(entries):
+    rows = []
+    for r in entries:
+        rows.append({"date": r["rcept_dt"], "title": r["report_nm"].strip(), "rcept_no": r["rcept_no"]})
+    return rows
+
+
+
+def save_reports(reports, path):
+    with open(path, "w", encoding="utf-8-sig", newline ="") as f:
+        writer = csv.DictWriter(f, fieldnames=["date", "title", "rcept_no"])
+        writer.writeheader()
+        for n in reports:
+            writer.writerow(n)
+
+company = "한화비전"
+start = "20261101"
+end = "20261220"
+path = "output"
+filename = path + "/" + company + "_공시" + "_" + start + "_" + end + ".csv" 
+
+reports = get_reports(key, "01867758", start, end)
+print(len(reports), "건")
+
+rows = make_lists(reports)
+save_reports(rows, filename)
+print(filename, "저장완료")

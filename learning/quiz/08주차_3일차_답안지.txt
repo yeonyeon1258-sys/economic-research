@@ -1,0 +1,49 @@
+Q1
+company = "한화비전"
+start = "20261101"
+end = "20261220"
+path = "output"
+filename = path + "/" + company + "_공시" + "_" + start + "_" + end + ".csv"
+print(filename)
+
+Q2
+rows = [{"date": "20261112", "title": "분기보고서"},{"date": "20261118, "title": "해명"}]
+
+2 두 딕셔너리로 구성되어 있으므로
+{'date': '20261112, 'title':분기보고서'} 첫번째 딕셔너리를 반환한다
+해명 두번째 딕셔너리에서 title 키 값을 반환
+False rows에는 "recept_no" 가 존재하지 않는다.
+
+Q3
+open(filename, "w", encoding="utf-8-sig", newline="")
+filename은 말그대로 만드려는 파일 이름 여기서는 기업 이름
+"W" 글자와 관련되어 있었던 것 같음
+encoding="utf-8-sig" encoding할 글자 형태를  8-sig 로 저장하는 것 이래야 다른 파일로 변환해도 글자가 깨지는 것을 막을 수 이ㅛ다.
+newline="" 칸을 나눌때 쓰는 것
+
+fieldnames 파일안의 구성요소를 적는 칸
+writeheader() 어떤글자도 올 수 있다?
+writerows() 행에서도 어떤 글자도 올 수 있다?
+
+Q4
+4(NULL 포함) 3(NULL 미포함) 4(NULL 미포함) 4/3(NULL 미포함)
+
+WHERE 조건절에 의해서 STATUS 가 000 이 아니고 CNT가 0을 동시에 만족하는 행을 구해야 한다.
+20261220 하난만 출력됌
+F F F
+T T T
+U T U
+F F F
+
+
+Q2-2 
+확실하게 딕셔너리 채워 넣을 것
+
+Q3
+filename	            만들 파일의 경로: 폴더 + 이름 (output/한화비전_...csv)
+"w"	                    쓰기(write) 모드. 파일이 없으면 새로 만들고, 있으면 덮어씀 (11/25 "같은 날 다시 실행하면 덮어씀"의 이유)
+encoding="utf-8-sig"	✅ 한글이 엑셀에서 깨지지 않게 저장 (-sig가 엑셀에 "UTF-8 파일이에요"라고 알려 줌)
+newline=""	            칸 나누기가 아니라, 윈도우에서 행 사이에 빈 줄이 생기는 것을 막음
+fieldnames	            칸 이름 목록과 순서. 딕셔너리의 어떤 키를 어느 칸에 쓸지 정함
+writeheader()	        첫 줄에 칸 이름을 씀 (date,title,...)
+writerows(리스트)	    딕셔너리 리스트를 받아 딕셔너리 하나 = 한 행으로 씀
