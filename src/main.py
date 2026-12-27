@@ -3,6 +3,11 @@ import csv
 import feedparser
 from urllib.parse import quote
 from datetime import date
+#1.1
+import os
+import json
+import urllib.request
+from dotenv import  load_dotenv
 #function
 
 def make_search_url(company):
@@ -24,9 +29,43 @@ def save_csv(filename, news_list):
         writer.writeheader()
         for n in news_list:
             writer.writerow(n)
+#1.1
+def get_reports(key, corp_code, start, end):
+    url = "https://opendart.fss.or.kr/api/list.json" + "?crtfc_key=" + key + "&corp_code=" + corp_code + "&bgn_de=" + start + "&end_de=" + end + "&page_count=" + "100"
+    with urllib.request.urlopen(url) as res:
+        data = json.loads(res.read())
+    #print(data["total_count"], data["total_page"]) 82 9
+    # print(url[url.find("&"):]) 글자 정확히 잇는지 확인하기 
+#1.1
+    if data["status"] == "000":
+        return data["list"]
+    elif data["status"] == "013":
+        return []
+    else:
+        print(data["message"])
+        return None
+
+
+#page_count 페이지 당 건수 기본값: 10, 최대값: 100
+#page_no 페이지 번호(1~n) 기본값: 1
+def make_report_list(entries):
+    rows = []
+    for r in entries:
+        rows.append({"date": r["rcept_dt"], "title": r["report_nm"].strip(), "rcept_no": r["rcept_no"]})
+    return rows
+
+def save_reports(reports, path):
+    with open(path, "w", encoding="utf-8-sig", newline ="") as f:
+        writer = csv.DictWriter(f, fieldnames=["date", "title", "rcept_no"])
+        writer.writeheader()
+        for n in reports:
+            writer.writerow(n)
 
 #run
-
+#1.1
+load_dotenv()
+key = os.getenv("DART_API_KEY")
+#1.0
 company = input("기업 이름을 입력하세요: ")
 url = make_search_url(company)    
 feed = feedparser.parse(url)        
@@ -35,3 +74,16 @@ today = str(date.today())
 filename = "output/" + company + "_" + today + ".csv"
 save_csv(filename, news)
 print("저장 완료: " + str(len(news)) + "건") 
+
+corp_code = input("고유번호를 입력하세요: ")
+start = input("시작일(YYYYMMDD): ")
+end = input("마감일(YYYYMMDD): ")
+report_file = "output/" + company + "_공시_" + start + "_" + end + ".csv"
+
+reports = get_reports(key, corp_code, start, end)
+if reports is None:
+    print("공시를 받지 못했어요. 키와 고유번호를 확인하세요.")
+else:
+    rows = make_report_list(reports)
+    save_reports(rows, report_file)
+    print("공시", len(reports), "건 저장:", report_file)
