@@ -1,0 +1,36 @@
+Q1
+False 000은 int 이고 status = "000"은 str 이므로
+True "000" = 000 이므로
+True 0 은 int 이면서 뒤에 000을 더 붙여도 0 이므로(0 = 0000)
+1 "013" 에서 2번째 자리 글자 반환하므로
+
+Q2
+2 status가 000이므로 list의 항목의 수를 반환해준다.
+0 status가 013이므로 0을 반환한다.
+등록되지 않은 인증키입니다. status가 010 이므로 data["message"] 출력한다.
+TypeError return None 대신에 n 을 넣으면 n을 리턴하고 message 를 출력해서 print(len(n))에서 막힌다?
+Q3
+filename = "output/한화비전_2026-12-27.csv"
+report_file = "output/한화비전_공시_20261101_20261220.csv"
+
+reports = get_reports(key, "01867758", "20261101", "20261220")
+rows = make_report_list(reports)
+save_reports(rows, report_file) 여기서 filename과 report_file의 내용은 다르기 때문에 알맞은 곳에 넣어야 한다.
+"reports"를 쓰는 경우에는 reports 라는 변수로 읽히는 것이 아닌 글자로 reports 를 읽어버리므로 TypeError 가 난다.
+
+Q4
+4(NULL 포함) 2(NULL 미포함) 4(전부다 다르므로)
+
+CORP가 한화비전 이므로 4번째 항목은 제외된다. GROUP BY TITLE 로 하고 HAVING 조건절까지 만족해야 하므로
+TITLE | COUNT(*)
+기업설명회 | 2
+
+기본키로 알맞은 것은 RCEPT_NO다. CORP, DT, TITLE 은 각각의 중복이 발생할 수 있지만
+RCEPT_NO는 각각의 고유번호가 있어서 고유성을 만족한다.
+
+Q1-2 
+"000" == "000" True
+"000" == 000 False ""꼼꼼히 확인 할 것
+
+Q2-4
+n = None 이 되므로 len(None)은 TypeError가 된다.
