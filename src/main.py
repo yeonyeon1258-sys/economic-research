@@ -30,20 +30,27 @@ def save_csv(filename, news_list):
         for n in news_list:
             writer.writerow(n)
 #1.1
-def get_reports(key, corp_code, start, end):
-    url = "https://opendart.fss.or.kr/api/list.json" + "?crtfc_key=" + key + "&corp_code=" + corp_code + "&bgn_de=" + start + "&end_de=" + end + "&page_count=" + "100"
+def get_page(key, corp_code, start, end, page):
+    url = "https://opendart.fss.or.kr/api/list.json" + "?crtfc_key=" + key + "&corp_code=" + corp_code + "&bgn_de=" + start + "&end_de=" + end + "&page_no=" + str(page) + "&page_count=" + "100" 
     with urllib.request.urlopen(url) as res:
         data = json.loads(res.read())
-    #print(data["total_count"], data["total_page"]) 82 9
-    # print(url[url.find("&"):]) 글자 정확히 잇는지 확인하기 
-#1.1
-    if data["status"] == "000":
-        return data["list"]
-    elif data["status"] == "013":
+    
+    return data
+
+def get_all_reports(key, corp_code, start, end):
+    first = get_page(key, corp_code, start, end, 1)
+
+    if first["status"] == "013":
         return []
-    else:
-        print(data["message"])
+    elif first["status"] != "000":
+        print(first["message"])
         return None
+
+    result = first["list"]
+    for page in range(2, first["total_page"] + 1):
+        data = get_page(key, corp_code, start, end, page)
+        result = result + data["list"]
+    return result
 
 
 #page_count 페이지 당 건수 기본값: 10, 최대값: 100
@@ -80,7 +87,7 @@ start = input("시작일(YYYYMMDD): ")
 end = input("마감일(YYYYMMDD): ")
 report_file = "output/" + company + "_공시_" + start + "_" + end + ".csv"
 
-reports = get_reports(key, corp_code, start, end)
+reports = get_all_reports(key, corp_code, start, end)
 if reports is None:
     print("공시를 받지 못했어요. 키와 고유번호를 확인하세요.")
 else:
