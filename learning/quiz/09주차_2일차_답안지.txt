@@ -1,0 +1,43 @@
+Q1
+n = len("000")=3
+A
+B
+
+C len(None) 은 TypeError이므로
+
+Q2
+출력되지 않는다. TypeError가 아니라 KeyError 이기 떄문이다.
+except TypeError -> except KeyError 로 고쳐야 한다.
+
+Q3
+def merge(pages):
+    result =[]
+    for p in pages:
+        result = result + p
+    return print(result)
+return 하는 경우 '' 로 나와서 ?
+
+Q4
+001 004 가 조건에 충족하므로 2
+002 005 가 조건에 충족하므로 2 (NULL은 U가 돼서 포함 X)
+소유상황... 으로 TITLE이 나와야 하는데 충족하지 않으므로 0?
+4가 나온다. NULL행은 U로 제외되므로 003행이 빠진다.
+
+
+Q1
+def get_len(x):
+    try:
+        print("A") -> 정상 출력된다.
+        n = len(x)  -> 여기는 오류가 나지 않는 경우
+        print("B")
+        return n
+    except TypeError: -> 해당 오류가 난 경우 
+        print("C")
+        return 0
+
+print(get_len("000")) A -> B -> 3
+print(get_len(None)) A-> C -> 0
+
+Q3
+return result 만 해도 적용된다. Q1과 비슷하다.
+실행부에 print하여 결과를 확인해야 한다.

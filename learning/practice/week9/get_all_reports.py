@@ -13,7 +13,7 @@ load_dotenv()
 key = os.getenv("DART_API_KEY")
 
 def get_page(key, corp_code, start, end, page):
-    url = "https://opendart.fss.or.kr/api/list.json" + "?crtfc_key=" + key + "&corp_code=" + corp_code + "&bgn_de=" + start + "&end_de=" + end + "&page_no=" + str(page) + "&page_count=" + "100"   # 기존 url + page_no, page_count는 시험용으로 "10"
+    url = "https://opendart.fss.or.kr/api/list.json" + "?crtfc_key=" + key + "&corp_code=" + corp_code + "&bgn_de=" + start + "&end_de=" + end + "&page_no=" + str(page) + "&page_count=" + "10"   # 기존 url + page_no, page_count는 시험용으로 "10"
     with urllib.request.urlopen(url) as res:
         data = json.loads(res.read())
     
@@ -30,22 +30,31 @@ def get_all_reports(key, corp_code, start, end):
     first = get_page(key, corp_code, start, end, 1)
 
     if first["status"] == "013":
-        return []
+        return [], 0
     elif first["status"] != "000":
         print(first["message"])
-        return None
+        return None, 0
 
     result = first["list"]
     for page in range(2, first["total_page"] + 1):
-        data = get_page(key, corp_code, start, end, page)
+        try:
+            if page == 3:
+                raise OSError("연습용 끊김")
+            data = get_page(key, corp_code, start, end, page)
+        except OSError:
+            print(page, "쪽에서 연결이 끊겼어요")
+            break
         result = result + data["list"]
-    return result
-reports = get_all_reports(key, "01867758", "20260101", "20261220")
-print(len(reports), "건")
+    return result, first["total_count"]
 
-first = get_page(key, "00126380", "20260101", "20261220", 1)
-print(first["list"][0]["corp_name"])
-print(first["total_count"], first["total_page"])
 
-reports = get_all_reports(key, "00126380", "20260101", "20261220")
-print(len(reports), "건")
+reports, total = get_all_reports(key, "01867758", "20260101", "20261220")
+
+if reports is None:
+    print("공시를 받지 못했어요.")
+else:
+    report_file = "output/한화비전_공시_20260101_20261220"
+    if len(reports) < total:
+        report_file = report_file + "_" + str(len(reports)) + "-" + str(total)
+    report_file = report_file + ".csv"
+    print("[" + str(len(reports)) + "/" + str(total) + "]", report_file)

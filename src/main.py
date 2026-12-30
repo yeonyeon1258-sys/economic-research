@@ -29,28 +29,32 @@ def save_csv(filename, news_list):
         writer.writeheader()
         for n in news_list:
             writer.writerow(n)
-#1.1
+#1.1.0
 def get_page(key, corp_code, start, end, page):
     url = "https://opendart.fss.or.kr/api/list.json" + "?crtfc_key=" + key + "&corp_code=" + corp_code + "&bgn_de=" + start + "&end_de=" + end + "&page_no=" + str(page) + "&page_count=" + "100" 
     with urllib.request.urlopen(url) as res:
         data = json.loads(res.read())
     
     return data
-
+#1.1.1
 def get_all_reports(key, corp_code, start, end):
     first = get_page(key, corp_code, start, end, 1)
 
     if first["status"] == "013":
-        return []
+        return [], 0
     elif first["status"] != "000":
         print(first["message"])
-        return None
+        return None, 0
 
     result = first["list"]
     for page in range(2, first["total_page"] + 1):
-        data = get_page(key, corp_code, start, end, page)
+        try:
+            data = get_page(key, corp_code, start, end, page)
+        except OSError:
+            print(page, "쪽에서 연결이 끊겼어요")
+            break
         result = result + data["list"]
-    return result
+    return result, first["total_count"]
 
 
 #page_count 페이지 당 건수 기본값: 10, 최대값: 100
@@ -85,12 +89,15 @@ print("저장 완료: " + str(len(news)) + "건")
 corp_code = input("고유번호를 입력하세요: ")
 start = input("시작일(YYYYMMDD): ")
 end = input("마감일(YYYYMMDD): ")
-report_file = "output/" + company + "_공시_" + start + "_" + end + ".csv"
+report_file = "output/" + company + "_공시_" + start + "_" + end 
 
-reports = get_all_reports(key, corp_code, start, end)
+reports, total = get_all_reports(key, corp_code, start, end)
 if reports is None:
     print("공시를 받지 못했어요. 키와 고유번호를 확인하세요.")
 else:
+    if len(reports) < total:
+        report_file = report_file + "_" + str(len(reports)) + "-" + str(total) 
+    report_file = report_file + ".csv"
     rows = make_report_list(reports)
     save_reports(rows, report_file)
-    print("공시", len(reports), "건 저장:", report_file)
+    print("[" + str(len(reports)) + "/" + str(total) + "]", report_file)
