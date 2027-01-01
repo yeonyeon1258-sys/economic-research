@@ -1,0 +1,48 @@
+Q1
+make_name(2,5) a_2-5.csv 가 생성된다.
+?Error 가 발생한다. if 에서 오류가나면 elif 나 else 같은 경우가 없다.
+
+def make_name(got, total):
+    name = "a"
+    if got =< total:
+        name = name + "_" + str(got) + "-" + str(total)
+        name = name + ".csv"
+    return name
+    
+Q2
+000 이므로 result에 a가 담긴다. status가 020 이라서 print("data")가 출력되고 break 가 된다.
+따라서 출력되는 것은 
+한도초과
+a
+
+3줄을 지우면 2번째 바퀴에서 "020", "message" 에 담긴 딕셔너리와 ["list"]가 인식이 안돼서
+KeyError 가 발생한다. 
+Q3
+True,0 을 출력한다. reports, total = None, 0 이므로 
+
+total 에 값이 부여 되지 않아서 마지막 줄에서 출력될때 문제가 생긴다.
+Q4
+A 001 한화비전
+A 002 한화비전
+B 003 삼성전자  3행?
+
+한화비전 A 001
+한화비전 A 002
+삼성전자 B 003
+쿠팡     C NULL 4행
+
+COUNT(*)은 1 COUNT(R.NO) 0 이된다.
+
+Q1
+make_name(5,5) 자체는 애러가 나지않고 if 줄을 띄워버린다. "a" 만 출력된다.
+
+들여쓰기가 필요하다.
+
+Q2
+result는 리스트라서 ['a'] 가 나온다,
+
+Q3
+쉼표없이 True 0 이다.
+TypeError 발생. 마지막 위에 줄에서 None을 두 이름으로 나눌 수 없어서
+
+
