@@ -27,22 +27,30 @@ def get_page(key, corp_code, start, end, page):
 #print(len(last["list"]))
 
 def get_all_reports(key, corp_code, start, end):
-    first = get_page(key, corp_code, start, end, 1)
+    try:
+        #raise OSError("연습용 끊김")-> 확인 완료
+        first = get_page(key, corp_code, start, end, 1)
+    except OSError:
+        print("인터넷 연결을 확인하세요.")
+        return None, 0
 
     if first["status"] == "013":
-        return [], 0
+            return [], 0
     elif first["status"] != "000":
         print(first["message"])
         return None, 0
-
+    
     result = first["list"]
     for page in range(2, first["total_page"] + 1):
         try:
-            if page == 3:
-                raise OSError("연습용 끊김")
             data = get_page(key, corp_code, start, end, page)
         except OSError:
             print(page, "쪽에서 연결이 끊겼어요")
+            break
+        #if page == 3:
+            #data = {"status": "020", "message": "연습용 한도 초과"}
+        if data["status"] != "000":
+            print(data["message"])
             break
         result = result + data["list"]
     return result, first["total_count"]
